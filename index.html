@@ -3,257 +3,87 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Loading...</title>
-    
-    <!-- Meta Pixel Code -->
-    <script>
-        !function(f,b,e,v,n,t,s)
-        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-        n.queue=[];t=b.createElement(e);t.async=!0;
-        t.src=v;s=b.getElementsByTagName(e)[0];
-        s.parentNode.insertBefore(t,s)}(window, document,'script',
-        'https://connect.facebook.net/en_US/fbevents.js');
-        
-        fbq('init', '1109475262113549'); // Замените на ваш ID пикселя
-        fbq('track', 'PageView');
-    </script>
-    
+    <title>Добро пожаловать | Портал доступа</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-        
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #e0e7ff 50%, #f3e8ff 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            overflow: hidden;
+            color: #1e293b;
         }
-        
-        .loader-container {
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 48px 40px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.1), 0 1px 3px rgba(0, 0, 0, 0.05);
             text-align: center;
-            color: white;
+            max-width: 480px;
+            width: 90%;
+            border: 1px solid rgba(255, 255, 255, 0.6);
         }
-        
-        .spinner {
-            width: 60px;
-            height: 60px;
-            border: 4px solid rgba(255, 255, 255, 0.3);
-            border-top-color: white;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin: 0 auto 20px;
+        .icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            box-shadow: 0 8px 16px rgba(139, 92, 246, 0.2);
         }
-        
-        @keyframes spin {
-            to { transform: rotate(360deg); }
+        .icon svg {
+            width: 32px;
+            height: 32px;
+            fill: none;
+            stroke: white;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
         }
-        
-        .loading-text {
-            font-size: 18px;
-            font-weight: 500;
-            opacity: 0.9;
+        h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #0f172a;
         }
-        
-        .info-text {
-            font-size: 12px;
-            margin-top: 10px;
-            opacity: 0.7;
+        p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #475569;
+            margin-bottom: 32px;
+        }
+        .footer {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
         }
     </style>
 </head>
 <body>
-    <div class="loader-container">
-        <div class="spinner"></div>
-        <div class="loading-text">Загрузка...</div>
-        <div class="info-text">Определение вашего местоположения</div>
+    <div class="container">
+        <div class="icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+        </div>
+        <h1>Добро пожаловать</h1>
+        <p>Мы рады видеть вас на нашем портале. .</p>
+        <div class="footer">
+            &copy; 2024 Secure Portal. Все права защищены.
+        </div>
     </div>
-
-    <script>
-        // Конфигурация
-        const CONFIG = {
-            allowedCountries: ['UA', 'DE', 'FR', 'PT', 'ES'], // Украина, Германия, Франция, Португалия, Испания
-            redirectUrl: 'https://www.giftery.kz/',
-            targetUrl: 'https://virtual-card.app/',
-            timeout: 2000, // 2 секунды
-            pixelId: 'YOUR_PIXEL_ID' // Замените на ваш ID пикселя
-        };
-
-        // Логирование событий
-        function logEvent(eventName, data = {}) {
-            console.log(`[EVENT] ${eventName}:`, data);
-            
-            // Отправка в Meta Pixel
-            if (typeof fbq !== 'undefined') {
-                fbq('trackCustom', eventName, data);
-            }
-            
-            // Отправка логов через sendBeacon для надежности
-            try {
-                const logData = {
-                    event: eventName,
-                    timestamp: new Date().toISOString(),
-                    userAgent: navigator.userAgent,
-                    ...data
-                };
-                
-                // Можно заменить на ваш endpoint для логирования
-                // navigator.sendBeacon('/api/log', JSON.stringify(logData));
-            } catch (e) {
-                console.error('Log error:', e);
-            }
-        }
-
-        // Определение бота
-        function isBot() {
-            const ua = navigator.userAgent.toLowerCase();
-            const botPatterns = [
-                'bot', 'crawler', 'spider', 'scraper',
-                'facebookexternalhit', 'facebook', 'fb',
-                'googlebot', 'bingbot', 'yandexbot',
-                'slurp', 'duckduckbot', 'baiduspider',
-                'semrush', 'ahrefs', 'majestic',
-                'curl', 'wget', 'python', 'java/'
-            ];
-            
-            const isBotDetected = botPatterns.some(pattern => ua.includes(pattern));
-            
-            // Проверка Facebook Browser
-            const isFB = /FBAN|FBAV|Facebook|Instagram/i.test(ua);
-            
-            return isBotDetected || isFB;
-        }
-
-        // Получение IP и геолокации
-        async function getGeoLocation() {
-            try {
-                // Используем ipapi.co для определения геолокации
-                const response = await fetch('https://ipapi.co/json/', {
-                    method: 'GET',
-                    headers: {
-                        'Accept': 'application/json'
-                    }
-                });
-                
-                if (!response.ok) {
-                    throw new Error('Geo API error');
-                }
-                
-                const data = await response.json();
-                return {
-                    country: data.country_code,
-                    ip: data.ip,
-                    city: data.city,
-                    region: data.region
-                };
-            } catch (error) {
-                console.error('Geo detection error:', error);
-                logEvent('GEO_DETECTION_FAILED', { error: error.message });
-                return null;
-            }
-        }
-
-        // Редирект с отслеживанием
-        function performRedirect(url, reason) {
-            logEvent('REDIRECT', { 
-                url: url, 
-                reason: reason,
-                timestamp: Date.now()
-            });
-            
-            // Небольшая задержка для отправки событий
-            setTimeout(() => {
-                window.location.replace(url);
-            }, 100);
-        }
-
-        // Основная логика
-        async function init() {
-            const startTime = Date.now();
-            
-            logEvent('PAGE_LOAD', {
-                userAgent: navigator.userAgent,
-                platform: navigator.platform,
-                language: navigator.language
-            });
-            
-            // Проверяем, является ли пользователь ботом
-            const botDetected = isBot();
-            
-            if (botDetected) {
-                logEvent('BOT_DETECTED', {
-                    userAgent: navigator.userAgent
-                });
-                performRedirect(CONFIG.redirectUrl, 'bot_detected');
-                return;
-            }
-            
-            // Получаем геолокацию
-            const geo = await getGeoLocation();
-            
-            if (!geo) {
-                // Если не удалось определить геолокацию, отправляем на редирект
-                logEvent('GEO_UNKNOWN', {});
-                performRedirect(CONFIG.redirectUrl, 'geo_unknown');
-                return;
-            }
-            
-            logEvent('GEO_DETECTED', {
-                country: geo.country,
-                ip: geo.ip,
-                city: geo.city
-            });
-            
-            // Проверяем страну
-            const isAllowedCountry = CONFIG.allowedCountries.includes(geo.country.toUpperCase());
-            
-            if (!isAllowedCountry) {
-                logEvent('COUNTRY_NOT_ALLOWED', {
-                    country: geo.country
-                });
-                performRedirect(CONFIG.redirectUrl, 'country_not_allowed');
-                return;
-            }
-            
-            // Пользователь из разрешенной страны - отправляем на целевую страницу
-            const elapsedTime = Date.now() - startTime;
-            const remainingTime = Math.max(0, CONFIG.timeout - elapsedTime);
-            
-            logEvent('ALLOWED_COUNTRY', {
-                country: geo.country,
-                processingTime: elapsedTime
-            });
-            
-            // Ждем оставшееся время до 2 секунд
-            setTimeout(() => {
-                performRedirect(CONFIG.targetUrl, 'allowed_country');
-            }, remainingTime);
-        }
-
-        // Запускаем при загрузке страницы
-        window.addEventListener('load', () => {
-            init().catch(error => {
-                console.error('Init error:', error);
-                logEvent('INIT_ERROR', { error: error.message });
-                // В случае ошибки отправляем на редирект
-                performRedirect(CONFIG.redirectUrl, 'error');
-            });
-        });
-
-        // Fallback таймер на случай если что-то пошло не так
-        setTimeout(() => {
-            if (!window.location.href.includes(CONFIG.targetUrl)) {
-                logEvent('TIMEOUT_FALLBACK', {});
-                performRedirect(CONFIG.redirectUrl, 'timeout');
-            }
-        }, CONFIG.timeout + 500);
-    </script>
 </body>
 </html>
